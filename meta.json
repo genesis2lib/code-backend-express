@@ -1,0 +1,146 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "name": "code-backend-express",
+    "kind": "code",
+    "layer": "backend",
+    "type": "express",
+    "description": "Express.js backend application with TypeScript, CORS, Morgan logging, and modern tooling",
+    "author": "Genesis2 Code Generator",
+    "tags": [
+      "express",
+      "nodejs",
+      "typescript",
+      "cors",
+      "morgan",
+      "backend",
+      "rest-api",
+      "http-errors"
+    ],
+    "documentation": "https://g.rathnas.com/lib-docs/code-backend-express"
+  },
+  "requirements": {
+    "runtime": {
+      "node": ">=18.0.0"
+    },
+    "build": {
+      "npm": ">=8.0.0",
+      "typescript": ">=5.0.0"
+    },
+    "compatibility": {
+      "os": [
+        "linux",
+        "darwin",
+        "windows"
+      ],
+      "arch": [
+        "x64",
+        "arm64"
+      ]
+    }
+  },
+  "generation": {
+    "baseTemplate": {
+      "source": "express-generator",
+      "config": {
+        "template": "express",
+        "framework": "express",
+        "typescript": true,
+        "cors": true
+      }
+    },
+    "directories": {
+      "create": [
+        "src",
+        "src/routes",
+        "src/controllers",
+        "src/middleware",
+        "src/models",
+        "src/services",
+        "src/utils",
+        "dist"
+      ],
+      "remove": [],
+      "rename": []
+    },
+    "files": {
+      "remove": [
+        "app.js",
+        "routes/index.js",
+        "routes/users.js",
+        "bin/www"
+      ],
+      "rename": [],
+      "chmod": [
+        {
+          "path": "src/server.ts",
+          "mode": "755"
+        }
+      ]
+    },
+    "dependencies": {
+      "package.json": {
+        "dependencies": {
+          "express": "^4.18.2",
+          "cors": "^2.8.5",
+          "morgan": "^1.10.0",
+          "debug": "^4.3.4",
+          "cookie-parser": "^1.4.6",
+          "http-errors": "^2.0.0",
+          "ejs": "^3.1.9"
+        },
+        "devDependencies": {
+          "typescript": "^5.3.3",
+          "ts-node": "^10.9.2",
+          "nodemon": "^3.0.2",
+          "@types/express": "^4.17.21",
+          "@types/cors": "^2.8.19",
+          "@types/morgan": "^1.9.10",
+          "@types/debug": "^4.1.12",
+          "@types/node": "^20.10.5"
+        },
+        "scripts": {
+          "start": "node dist/server.js",
+          "dev": "nodemon src/server.ts",
+          "build": "tsc",
+          "build:watch": "tsc --watch",
+          "clean": "rm -rf dist",
+          "prestart": "npm run build"
+        }
+      }
+    },
+    "transformations": {
+      "replacements": [
+        {
+          "files": ["src/app.ts"],
+          "operations": [
+            {
+              "find": "http://localhost:3000",
+              "replace": "{{project.frontendUrl}}"
+            }
+          ]
+        },
+        {
+          "files": ["src/server.ts"],
+          "operations": [
+            {
+              "find": "3000",
+              "replace": "{{project.port}}"
+            }
+          ]
+        }
+      ],
+      "jsonMerge": [
+        {
+          "file": "package.json",
+          "merge": {
+            "name": "{{project.repo}}",
+            "description": "{{project.description}}",
+            "version": "{{project.version}}"
+          },
+          "strategy": "merge"
+        }
+      ]
+    }
+  }
+}
